@@ -1,6 +1,7 @@
 # Full-reptend prime planes and two-state node constraints
 
-**Thomas Michael Chilzer Jr.**, independent researcher · research manuscript, not peer reviewed · November 2026
+**Thomas Michael Chilzer Jr.**, independent researcher · tchilzer2@gmail.com · research manuscript, not peer
+reviewed · November 2026
 
 This repository records a small, exactly checkable piece of elementary number theory: how phase constraints
 from the decimal reciprocal orbits of full-reptend primes combine under the generalized Chinese remainder
