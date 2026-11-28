@@ -1,0 +1,79 @@
+{
+  "scope": "Independent primality/order checks, exhaustive component Hit/CRT intersection, row readings and four coupled-clock comparisons. No million-prime discovery scan or source benchmark rerun.",
+  "checks": {
+    "7core": {
+      "period": 846720,
+      "exhaustively_merged_states": [
+        107297,
+        530657
+      ],
+      "status": "pass"
+    },
+    "17core": {
+      "period": 10886400,
+      "exhaustively_merged_states": [
+        3667177,
+        9110377
+      ],
+      "status": "pass"
+    },
+    "23core": {
+      "period": 1015740,
+      "exhaustively_merged_states": [
+        161512,
+        669382
+      ],
+      "status": "pass"
+    },
+    "7extended": {
+      "period": 37255680,
+      "exhaustively_merged_states": [
+        17888417,
+        36516257
+      ],
+      "status": "pass"
+    },
+    "17extended": {
+      "period": 696729600,
+      "exhaustively_merged_states": [
+        166963177,
+        515327977
+      ],
+      "status": "pass"
+    },
+    "23extended": {
+      "period": 16251840,
+      "exhaustively_merged_states": [
+        7271692,
+        15397612
+      ],
+      "status": "pass"
+    },
+    "core_aligned": {
+      "period": 15926803200,
+      "states": [
+        7596879137,
+        15560280737
+      ],
+      "status": "pass"
+    },
+    "core_zero_offset": {
+      "period": 15926803200,
+      "states": [],
+      "status": "pass"
+    },
+    "extended_aligned": {
+      "period": 1019315404800,
+      "states": [
+        161111448737,
+        670769151137
+      ],
+      "status": "pass"
+    },
+    "extended_zero_offset": {
+      "period": 1019315404800,
+      "states": [],
+      "status": "pass"
+    }
+  }
+}
