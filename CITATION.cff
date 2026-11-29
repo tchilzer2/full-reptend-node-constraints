@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Full-reptend prime planes and two-state node constraints"
+type: software
+authors:
+  - family-names: Chilzer
+    given-names: Thomas Michael
+    name-suffix: Jr.
+    email: tchilzer2@gmail.com
+date-released: 2026-11-28
+version: 1.0.0
+license: CC-BY-4.0
+repository-code: "https://github.com/tchilzer2/full-reptend-node-constraints"
+keywords:
+  - full-reptend primes
+  - primitive roots
+  - Chinese remainder theorem
+  - Midy's theorem
+  - decimal expansions
+abstract: >-
+  Phase constraints from the decimal reciprocal orbits of full-reptend primes, merged exactly by the generalized
+  Chinese remainder theorem, with a symmetry theorem (no single-state node; partner state at half the joint
+  period) and computational certificates for two-state node constructions.
