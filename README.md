@@ -1,5 +1,7 @@
 # Full-reptend prime planes and two-state node constraints
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24639104.svg)](https://doi.org/10.5281/zenodo.24639104)
+
 **Thomas Michael Chilzer Jr.**, independent researcher · tchilzer2@gmail.com · research manuscript, not peer
 reviewed · November 2026
 
