@@ -321,6 +321,25 @@ most 2,000,000. It found no two-state roster of 2 or 3 planes, and exactly one o
 T = 576 and admissible ticks 204 and 492. These ticks are T/2 apart, as Theorem 2 requires, and the roster is
 minimally resolving.
 
+A wider check with no limit on the period (`verify/check_small_rosters.py`, plane 7 excluded) gives:
+
+- **Pairs.** All 15,051 pairs of full-reptend primes below 3,000 have at least 8 admissible ticks. The minimum, 8,
+  occurs only at (17, 97). No pair is empty.
+- **Triples.** All 171,700 triples of full-reptend primes below 1,700 have at least 4 admissible ticks. The
+  minimum, 4, occurs only at (17, 97, 193) and (19, 61, 181).
+
+Conjecture 14.3. No roster of two or three full-reptend primes other than 7 has exactly two admissible ticks. So
+4 is the smallest number of planes in a two-state node, other than the single plane {7}.
+
+Where a proof is hard. Take the pair case with q - 1 = 2(p - 1), for example (97, 193). Then 10^(p-1) is
+congruent to -1 modulo q, and the joint count is exactly twice the number of Hit ticks c of plane p for which
+10^c mod q is a Hit of plane q. A two-state pair would need exactly one such c among about p/3 candidates. In
+the 17 such pairs below 20,000, the share of plane p's Hits that land on Hits of plane q is never below 0.30,
+close to the 1/3 that equidistribution predicts. A proof for all p needs a uniform bound showing that the
+remainders of one prime are evenly spread with respect to a mod-3 condition coming from another prime. That is a
+mixed exponential-sum problem, of the kind studied for multiplicative orders and Lehmer-type questions
+(Shparlinski and others). The available bounds do not cover the smallest cosets, so the general case is open.
+
 ### 14.6 Relation to earlier work
 
 Item | Status
@@ -341,8 +360,8 @@ Pointers to earlier statements are welcome and will be credited.
 
 1. Explain the gap between the independence estimate and the observed counts in 14.3, starting with the Fourier
    terms that come from the shared factors 2 and 3 of the periods.
-2. Find the smallest minimally resolving roster of each size, beyond the search range of 14.5. Is 4 the minimum
-   size for a two-state node without plane 7?
+2. Prove Conjecture 14.3: no two-state roster of 2 or 3 planes other than {7}. The pair case with
+   q - 1 = 2(p - 1) is the natural first step. Then find the smallest minimally resolving roster of each size.
 3. The 7-based core reduces to 8 planes by the greedy rule, and the 17-based core to 5. Is there a smaller minimal
    roster inside the 7-based core? If not, what makes the 7-based family need more planes?
 4. Predict which candidates with (p-1) dividing T are compatible with a given core (6 of 11 for the 7-based core)

@@ -34,7 +34,8 @@ can be enumerated without iterating over its (often astronomically large) joint 
 | Additive remainders (n mod p) do **not** inherit the two-state constraint: an 11-prime additive Hit system realizes all 2^11 class combinations. | Short argument in the manuscript, §11. |
 | **Digit form (§14.1).** Tick t is a Hit exactly when the sum of the first t digits of 1/p is congruent to p+1 mod 3; on a Hit the class bit is 1 exactly when the t-th digit is odd. This is how 3, 6 and 9 enter: as base-10 congruences. | Short proof; checked on all 255,602 ticks of the full-reptend primes below 3,000. |
 | **Divisibility structure (§14.4).** In all three 11-plane cores every p−1 divides T, and T is smooth. At a fixed period a node can only use full-reptend primes with (p−1) dividing T (22 of them for the 7-based core); 6 more can be added to the 7-based core, giving a 17-plane two-state node at the same period. A larger node needs a larger period. | Exact computation, `verify/check_structure.py`. |
-| **Minimal two-state rosters (§14.5).** None of the recorded cores is minimal: some planes can be removed without losing the two-state property. The smallest two-state node found without plane 7 has 4 planes: (17, 19, 97, 193), period 576, ticks 204 and 492. None with 2 or 3 planes exists in the search range. | Exact computation; bounded exhaustive search, `verify/search_small_nodes.py`. |
+| **Minimal two-state rosters (§14.5).** None of the recorded cores is minimal: some planes can be removed without losing the two-state property. The smallest two-state node found without plane 7 has 4 planes: (17, 19, 97, 193), period 576, ticks 204 and 492. None with 2 or 3 planes exists in range: every pair below 3,000 has at least 8 states, and every triple below 1,700 at least 4 (no limit on the period). | Exact computation, `verify/search_small_nodes.py`, `verify/check_small_rosters.py`. |
+| **Conjecture 14.3.** No roster of 2 or 3 planes other than {7} has exactly two states, so 4 planes is the minimum. | Open. Verified in the ranges above. §14.5 explains where a general proof is hard (a mixed exponential-sum bound). |
 | Joint counts are far below what independent planes would give (e.g. 2 observed vs 70.9 expected for the 17-based core). | Measured (§14.3); the mechanism is open. |
 | Uniqueness of these rosters among all primes or all designs. | **Not** established. Searches are bounded and depend on the filter. |
 
@@ -48,6 +49,7 @@ python verify/verify_nodes.py certificates/Three-Node-Verification.json   # prim
 python verify/check_half_period.py                                         # Theorem 2 on all recorded nodes
 python verify/check_structure.py                                           # every number in manuscript Section 14
 python verify/search_small_nodes.py                                        # smallest two-state nodes (about 1 minute)
+python verify/check_small_rosters.py 3000 1700                             # Conjecture 14.3 evidence (NumPy speeds up triples)
 ```
 `verify/expected_output_verify_nodes.json` is the output from the run when this repository was compiled.
 
@@ -77,7 +79,7 @@ claimed beyond what a specialist reader confirms. Pointers to related constructi
 Section 14.7 of the manuscript lists these precisely:
 
 - Why are the joint counts so far below the independence estimate?
-- What is the smallest two-state node of each size, and is 4 planes the minimum without plane 7?
+- Conjecture 14.3: is 4 planes the minimum for a two-state node (other than {7})? A proof for pairs with q − 1 = 2(p − 1) would be a first step.
 - Why does the 7-based family appear to need more planes than the 17-based family (8 vs 5 after reduction)?
 - Which candidate planes with (p−1) dividing T are compatible with a given core?
 - A structural characterization of the exceptional equal-2-adic-valuation pairs (e.g. why (7, 19) is the only
