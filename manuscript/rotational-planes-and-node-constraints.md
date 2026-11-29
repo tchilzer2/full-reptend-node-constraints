@@ -208,3 +208,143 @@ Thomas M. Cover, Enumerative Source Encoding, IEEE Transactions on Information T
 Research priorities are: independently verify the construction certificates; determine equivalence or distinction from known modular constraint constructions; investigate a concrete causal source binding; and test complete reversible archives against matched disabled and simple structural controls. Additional plane counts alone do not resolve the source-binding problem.
 
 Sources: https://arxiv.org/abs/math/0605182 ; https://arxiv.org/abs/1110.3308 ; https://isl.stanford.edu/~cover/papers/transIT/0073cove.pdf . Local provenance: all NOS reports named in this manuscript are preserved in Evidence Archive.zip and indexed in source-manifest.csv. No assertion of independent peer review or exhaustive literature priority is made.
+
+
+## 14. Structure of the recorded nodes, relation to earlier work, and open problems
+
+Added 28 November 2026. Every number in this section is printed and checked by `verify/check_structure.py`
+(standard library, about two seconds) and `verify/search_small_nodes.py` (about one minute). Offsets are zero
+throughout this section. N(R) is the number of admissible ticks of roster R modulo T(R) = lcm(p-1).
+
+### 14.1 The Hit and the class bit read directly from the digits
+
+Proposition 14.1 (digit form). Let S_t be the sum of the first t digits of the repeating block of 1/p, and d_t the
+t-th digit. Then tick t is a Hit exactly when S_t is congruent to p+1 modulo 3. On a Hit, the class bit is 1
+exactly when d_t is odd.
+
+Proof. Long division gives 10^t = p*q_t + r_t, where q_t is the integer formed by the first t digits. Since 10 is
+congruent to 1 modulo 3, q_t is congruent to S_t and 10^t to 1. A Hit means r_t is congruent to -p, so
+1 = p*(q_t - 1) modulo 3, and since p*p is congruent to 1, q_t is congruent to p+1. For the class bit: 10^t is
+even, so q_t + r_t is even, and q_t has the parity of its last digit d_t. On a Hit, p + r_t is divisible by 6
+exactly when r_t is odd (p is odd), so exactly when d_t is odd.
+
+Check. The script tests all 255,602 ticks of the 175 full-reptend primes below 3,000. Example, 1/7 = 0.142857...:
+the prefix sums are 1, 5, 7, 15, 20, 27. The ones congruent to 2 (= 7+1 modulo 3) are at t = 2 and t = 5, which are
+the two Hit ticks of plane 7. The digits there are 4 (even, class 0) and 5 (odd, class 1).
+
+The ingredients are classical: casting out threes and the long-division identity. This is exactly how 3, 6 and 9
+enter the construction: as congruences that hold because 10 is congruent to 1 modulo 3 and modulo 9. In another
+base b, the Hit part holds whenever b is congruent to 1 modulo 3, and the class part whenever b is even.
+
+### 14.2 One plane
+
+Proposition 14.2. Plane p has (p-1)/3 Hit ticks per period if p is congruent to 1 modulo 3, and (p+1)/3 otherwise.
+Proof: t -> 10^t mod p runs through 1, ..., p-1 once, so the count is the number of multiples of 3 between p+1 and
+2p-1. The script checks this for all 175 primes above. Plane 7 is the only plane with exactly two Hit ticks, so {7}
+alone already has N = 2. This matters for 14.5.
+
+### 14.3 Joint counts compared with the independence estimate
+
+If the planes behaved independently, a roster would have about T * prod(h_p/(p-1)) admissible ticks, where h_p is
+the per-plane count from 14.2.
+
+Roster | planes | T | independence estimate | observed N
+---|---|---|---|---
+(7, 19, 109, 17, 29, 61) | 6 | 15,120 | 25.00 | 4
+(7, 19, 109, 17, 29, 97, 379) | 7 | 6,048 | 3.33 | 2
+7-based core | 11 | 846,720 | 5.76 | 2
+17-based core | 11 | 10,886,400 | 70.92 | 2
+23-based core | 11 | 1,015,740 | 6.26 | 2
+7-based extension | 14 | 37,255,680 | 9.47 | 2
+17-based extension | 14 | 696,729,600 | 168.11 | 2
+23-based extension | 14 | 16,251,840 | 3.71 | 2
+
+In every case the observed count is below the estimate, by factors from about 1.9 to about 84. The estimate would be
+exact if the periods p-1 were pairwise coprime (Chinese remainder theorem). Here every p-1 is even and most share
+factors of 3, so the planes are correlated. The exact count is given by the standard finite Fourier expansion
+
+N(R) = T * sum over all (k_p) with sum_p k_p/(p-1) an integer, of prod_p F_p(k_p),
+
+where F_p is the normalized discrete Fourier transform of plane p's Hit indicator. The all-zero term is the
+independence estimate. Theorem 2 accounts for part of the remaining terms. Explaining the size of the gap for these
+rosters is open (14.7).
+
+### 14.4 Every plane's period divides the joint period
+
+In all three 11-plane cores, T is smooth and every p-1 divides T:
+
+- 7-based core: T = 846,720 = 2^7 * 3^3 * 5 * 7^2.
+- 17-based core: T = 10,886,400 = 2^8 * 3^5 * 5^2 * 7.
+- 23-based core: T = 1,015,740 = 2^2 * 3^5 * 5 * 11 * 19.
+
+So the planes that can join a core without changing its period are exactly the full-reptend primes p with (p-1)
+dividing T. There are 22 such primes for the 7-based core, 30 for the 17-based core and 19 for the 23-based core,
+and each core uses 11 of them. For the 7-based core the 22 are 7, 17, 19, 29, 61, 97, 109, 113, 181, 193, 337, 379,
+433, 491, 541, 577, 1153, 2017, 3137, 7057, 8821 and 84673.
+
+Each of the other 11 was added to the 7-based core on its own:
+
+- 113, 337, 433, 541, 2017 and 8821 each leave the two ticks 107,297 and 530,657 unchanged.
+- 181, 193, 491, 577 and 84673 each leave no admissible tick.
+
+All six compatible planes together still leave exactly those two ticks. So there is a 17-plane two-state node at
+the same period. All 22 together leave none. A plane that keeps the same two ticks is consistent with the core but
+adds no further restriction.
+
+The recorded 14-plane extensions enlarge the period: by 2^2 * 11 for the 7-based core, by 2^6 for the 17-based core
+and by 2^4 for the 23-based core. So at a fixed period, the size of a node is bounded by its candidate list, and a
+larger node needs a larger period. Within that limit, which candidates are compatible is not yet predicted.
+
+### 14.5 Minimal two-state rosters
+
+Because {7} alone has N = 2 (14.2), "a node resolves when N = 2" does not by itself explain why the recorded
+constructions use 7 or more planes. A sharper notion: call R minimally resolving if N(R) = 2 and removing any one
+plane leaves N > 2.
+
+Removing each plane in turn shows that none of the recorded 7-plane and 11-plane cores is minimally resolving:
+
+- (7, 19, 109, 17, 29, 97, 379): removing 97 still leaves 2.
+- 7-based core: removing 7, 61 or 1153 still leaves 2.
+- 17-based core: removing 257, 487 or 4051 still leaves 2.
+- 23-based core: removing 23 still leaves 2.
+
+Removing planes one at a time while N stays 2 reduces the cores to these minimally resolving rosters:
+
+- 8 planes from the 7-based core: 19, 109, 17, 29, 97, 379, 3137, 7057 (T = 84,672).
+- 5 planes from the 17-based core: 17, 113, 337, 193, 2017 (T = 4,032).
+- 10 planes from the 23-based core: the core without 23 (T = 1,015,740).
+
+These results depend on the removal order, so smaller minimal sub-rosters may exist.
+
+An exhaustive search covered the 28 full-reptend primes between 11 and 400 (excluding 7) and all rosters with T at
+most 2,000,000. It found no two-state roster of 2 or 3 planes, and exactly one of 4 planes: (17, 19, 97, 193), with
+T = 576 and admissible ticks 204 and 492. These ticks are T/2 apart, as Theorem 2 requires, and the roster is
+minimally resolving.
+
+### 14.6 Relation to earlier work
+
+Item | Status
+---|---
+Full-reptend primes, cyclic numbers, period p-1 | Classical (OEIS A001913; Artin's conjecture, proved by Hooley in 1967 assuming the generalized Riemann hypothesis)
+Complementary halves sum to 99...9; digit sum 9(p-1)/2 | Classical (Midy, 1836; Lewittes, arXiv:math/0605182)
+Per-plane Hit count (14.2) | Elementary consequence of the above
+Digit form of the Hit and the class bit (14.1) | Ingredients classical; not found stated in this form in the literature searched
+Theorem 2 (half-period pairing of admissible ticks) | Follows from the Midy half-turn; not found stated for joint Hit sets
+Node rosters, exact joint counts, divisibility structure (14.4), minimal rosters (14.5) | Computational results of this work, with certificates and scripts; no match found
+Size of the gap from independence (14.3) | Open
+Position or time codes built from several periods combined by the Chinese remainder theorem | Established in engineering: ranging codes built from component codes of coprime lengths, the robust Chinese remainder theorem (Xia and coauthors), multi-track absolute encoders, l-sequences (Goresky and Klapper). We have not identified a synchronization task where a node does better than these.
+
+"Not found" and "no match found" refer to the searches made for this manuscript, not to an exhaustive survey.
+Pointers to earlier statements are welcome and will be credited.
+
+### 14.7 Open problems
+
+1. Explain the gap between the independence estimate and the observed counts in 14.3, starting with the Fourier
+   terms that come from the shared factors 2 and 3 of the periods.
+2. Find the smallest minimally resolving roster of each size, beyond the search range of 14.5. Is 4 the minimum
+   size for a two-state node without plane 7?
+3. The 7-based core reduces to 8 planes by the greedy rule, and the 17-based core to 5. Is there a smaller minimal
+   roster inside the 7-based core? If not, what makes the 7-based family need more planes?
+4. Predict which candidates with (p-1) dividing T are compatible with a given core (6 of 11 for the 7-based core)
+   without computing every joint set.
+5. Repeat 14.4 and 14.5 with nonzero offsets.

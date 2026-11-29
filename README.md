@@ -32,6 +32,10 @@ can be enumerated without iterating over its (often astronomically large) joint 
 | Specific two-state nodes of 7, 11 and 14 planes (e.g. the 11-plane roster 7, 19, 109, 17, 29, 61, 97, 379, 3137, 7057, 1153 with period 846,720 and admissible ticks 107,297 and 530,657). | Finite computational certificates in `certificates/`, independently re-derived by `verify/verify_nodes.py`. |
 | Coupling three 11-plane nodes at whole-node offsets (0, 52,040, 1,835) leaves exactly 2 of the 8 combinations admissible (period 15,926,803,200); with zero offsets, none. The 14-plane extensions behave the same at period 1,019,315,404,800. | Certificate plus independent CRT re-derivation. |
 | Additive remainders (n mod p) do **not** inherit the two-state constraint: an 11-prime additive Hit system realizes all 2^11 class combinations. | Short argument in the manuscript, §11. |
+| **Digit form (§14.1).** Tick t is a Hit exactly when the sum of the first t digits of 1/p is congruent to p+1 mod 3; on a Hit the class bit is 1 exactly when the t-th digit is odd. This is how 3, 6 and 9 enter: as base-10 congruences. | Short proof; checked on all 255,602 ticks of the full-reptend primes below 3,000. |
+| **Divisibility structure (§14.4).** In all three 11-plane cores every p−1 divides T, and T is smooth. At a fixed period a node can only use full-reptend primes with (p−1) dividing T (22 of them for the 7-based core); 6 more can be added to the 7-based core, giving a 17-plane two-state node at the same period. A larger node needs a larger period. | Exact computation, `verify/check_structure.py`. |
+| **Minimal two-state rosters (§14.5).** None of the recorded cores is minimal: some planes can be removed without losing the two-state property. The smallest two-state node found without plane 7 has 4 planes: (17, 19, 97, 193), period 576, ticks 204 and 492. None with 2 or 3 planes exists in the search range. | Exact computation; bounded exhaustive search, `verify/search_small_nodes.py`. |
+| Joint counts are far below what independent planes would give (e.g. 2 observed vs 70.9 expected for the 17-based core). | Measured (§14.3); the mechanism is open. |
 | Uniqueness of these rosters among all primes or all designs. | **Not** established. Searches are bounded and depend on the filter. |
 
 Every recorded construction satisfies Theorem 2's prediction exactly: in all 12 nodes and coupled clocks, the
@@ -42,13 +46,16 @@ two admissible ticks differ by precisely T/2 (`verify/check_half_period.py`).
 ```
 python verify/verify_nodes.py certificates/Three-Node-Verification.json   # primality, full-reptend order, exhaustive CRT merge
 python verify/check_half_period.py                                         # Theorem 2 on all recorded nodes
+python verify/check_structure.py                                           # every number in manuscript Section 14
+python verify/search_small_nodes.py                                        # smallest two-state nodes (about 1 minute)
 ```
 `verify/expected_output_verify_nodes.json` is the output from the run when this repository was compiled.
 
 ## Contents
 
 - `manuscript/rotational-planes-and-node-constraints.md`: definitions, proofs, exact rosters, offsets, search
-  scope, accumulation versus rotation, prior art and limitations.
+  scope, accumulation versus rotation, earlier work and limitations. Section 14 adds the structure of the recorded nodes,
+  a table relating each statement to earlier work, and open problems.
 - `manuscript/compression-evidence-and-attribution.md`: an attempt to use these constraints for
   lossless compression, **including its negative results**. A deterministic codec reached 31.29% of enwik9, but the
   audit shows that came from ordinary causal byte-history reuse, not from the node constraints. Node-specific gains
@@ -56,7 +63,7 @@ python verify/check_half_period.py                                         # The
   are useful.
 - `certificates/`: machine-readable construction records. `verify/`: independent checkers.
 
-## Prior work
+## Earlier work
 
 Periodic decimals and complementary half-blocks are classical: J. Lewittes, *Midy's Theorem for Periodic
 Decimals* (2006), [arXiv:math/0605182](https://arxiv.org/abs/math/0605182); J. H. Castillo, G. García-Pulgarín,
@@ -67,6 +74,12 @@ claimed beyond what a specialist reader confirms. Pointers to related constructi
 
 ## Open questions
 
+Section 14.7 of the manuscript lists these precisely:
+
+- Why are the joint counts so far below the independence estimate?
+- What is the smallest two-state node of each size, and is 4 planes the minimum without plane 7?
+- Why does the 7-based family appear to need more planes than the 17-based family (8 vs 5 after reduction)?
+- Which candidate planes with (p−1) dividing T are compatible with a given core?
 - A structural characterization of the exceptional equal-2-adic-valuation pairs (e.g. why (7, 19) is the only
   always-mixed zero-offset pair among the first 1,001 full-reptend primes).
 - Provably efficient construction of sparse compatible node alphabets.
